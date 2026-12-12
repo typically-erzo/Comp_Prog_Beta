@@ -367,4 +367,3 @@ if __name__ == "__main__":
     except (EOFError, KeyboardInterrupt):
         print("")
         print("Game ended.")
-        
