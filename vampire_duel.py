@@ -143,8 +143,8 @@ def ask_move(player_index, names):
     move_index = -1
 
     while move_index == -1:
-        # .upper() lets small letters such as "a" count as "A"
-        text = input(prompt).upper()
+        # Exact match only: lowercase letters are NOT accepted (per the PDF)
+        text = input(prompt)
         move_index = find_move_index(text)
 
         if move_index == -1:
@@ -223,11 +223,6 @@ def resolve_round(names, moves, health, energy):
         spend_energy(energy, player, MOVE_COST[moves[player]])
         health[player] = health[player] - damage_taken[player] + healed[player]
 
-        # Health never shows below 0 (checked AFTER healing is added, so
-        # Drain Life can still save a player who hit 0 mid-combat)
-        if health[player] < 0:
-            health[player] = 0
-
         player = player + 1
 
 
@@ -299,8 +294,7 @@ def play_battle(names):
     result = "none"
 
     while result == "none":
-        print("=== Night " + str(night) + " (Rest Cycle " + str(cycle)
-              + ", Round " + str(rounds + 1) + ") ===")
+        print("=== Night " + str(night) + " ===")
         show_status(names, health, energy)
         print("")
 
