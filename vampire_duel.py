@@ -36,7 +36,6 @@ MOVE_HEAL = [0, 0, 0, 10, 0]
 MOVE_COST = [6, 25, 10, 13, 0]
 
 DODGE_INDEX = 2
-DRAIN_INDEX = 3
 NOTHING_INDEX = 4
 
 # Rest values: index 0 = partial rest, index 1 = full rest
@@ -62,23 +61,9 @@ def show_instructions():
     print("Use your vampiric moves to outsmart your opponent.")
     print("")
 
-    print("How to play:")
-    print("- Each player starts with 100 health and 50 energy.")
-    print("- Every round, Player 1 and then Player 2 pick a move (A to E).")
-    print("- Moves cost energy. At 0 energy you cannot act until you rest.")
-    print("- After every 3 rounds both vampires rest and recover.")
-    print("- The first player to reach 0 health or below is knocked out.")
-    print("")
-
 
 def ask_name(label):
-    name = ""
-
-    while name == "":
-        name = input(label + ": ").strip()
-
-        if name == "":
-            print("Name cannot be empty. Please try again.")
+    name = input(label + ": ")
 
     return name
 
@@ -207,12 +192,8 @@ def resolve_round(names, moves, health, energy):
         label = "Player " + str(player + 1) + " (" + names[player] + ")"
         opp_label = "Player " + str(opponent + 1) + " (" + names[opponent] + ")"
 
-        print(label + " chooses " + MOVE_NAMES[move] + ".")
         print(label + " uses " + str(MOVE_COST[move]) + " energy.")
         print(opp_label + " received " + str(damage_taken[opponent]) + " damage.")
-
-        if move == DRAIN_INDEX:
-            print(label + " heals for " + str(healed[player]) + " health.")
 
         player = player + 1
 
@@ -336,7 +317,7 @@ def ask_play_again():
     answer = input("Type (Y) to Play Again: ")
     print("")
 
-    return answer == "Y" or answer == "y"
+    return answer == "Y"
 
 
 def main():
@@ -351,8 +332,6 @@ def main():
 
         play_battle(names)
         again = ask_play_again()
-
-    print("Thanks for playing!")
 
 
 if __name__ == "__main__":
